@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>七夕快乐</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: "Microsoft YaHei", sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cover {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+    .cover h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+    .cover button {
+      padding: 12px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 25px;
+      background: #ffdde1;
+      color: #ff4b5c;
+      cursor: pointer;
+      animation: fadeIn 3s ease-in-out;
+    }
+    .content {
+      display: none;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      flex-direction: column;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin: 0.5em 0;
+      animation: fadeIn 2s ease-in-out;
+    }
+    p {
+      font-size: 1.2rem;
+      margin: 0;
+      animation: fadeIn 3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hearts {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .heart {
+      position: absolute;
+      bottom: -10px;
+      width: 20px;
+      height: 20px;
+      background: red;
+      transform: rotate(45deg);
+      animation: floatUp 6s linear infinite;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before {
+      top: -10px;
+      left: 0;
+    }
+    .heart::after {
+      left: -10px;
+      top: 0;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0) rotate(45deg); opacity: 1; }
+      to { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+    }
+    .surprise {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      opacity: 0;
+      animation: fadeIn 5s ease-in-out forwards;
+      animation-delay: 3s;
+    }
+    button.action {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 20px;
+      background: #ff6f91;
+      color: white;
+      cursor: pointer;
+      animation: fadeIn 4s ease-in-out;
+    }
+    .video-container {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      z-index: 20;
+    }
+    video {
+      max-width: 90%;
+      max-height: 70%;
+      border-radius: 10px;
+    }
+    .close-btn {
+      margin-top: 20px;
+      padding: 8px 20px;
+      background: #ff6f91;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <!-- 封面 -->
+  <div class="cover" id="cover">
+    <h1>💖 七夕快乐 💖</h1>
+    <button onclick="startPage()">点击开始</button>
+  </div>
+
+  <!-- 正文内容 -->
+  <div class="content" id="content">
+    <div>
+      <h1>七夕快乐，小霞！</h1>
+      <p>愿我们一生浪漫相伴 ❤️</p>
+      <button class="action" onclick="showSurprise()">点我看看</button>
+      <p class="surprise" id="surprise">💌 小宝，遇见你是我今生最美的意外，愿与你携手到老！</p>
+      <button class="action" onclick="openMemories()">打开我们的回忆 🎬</button>
+    </div>
+    <div class="hearts"></div>
+  </div>
+
+  <!-- 视频回忆 -->
+  <div class="video-container" id="videoContainer">
+    <video id="memoryVideo" controls>
+      <source src="d6cf7cff-6036-4f36-922c-a72331180265.mp4" type="video/mp4">
+      您的浏览器不支持视频播放。
+    </video>
+    <button class="close-btn" onclick="closeMemories()">关闭</button>
+  </div>
+
+  <script>
+    const heartsContainer = document.querySelector('.hearts');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 500);
+
+    function showSurprise() {
+      document.getElementById('surprise').style.opacity = 1;
+    }
+
+    function startPage() {
+      document.getElementById('cover').style.display = 'none';
+      document.getElementById('content').style.display = 'flex';
+    }
+
+    function openMemories() {
+      document.getElementById('videoContainer').style.display = 'flex';
+      document.getElementById('memoryVideo').play();
+    }
+
+    function closeMemories() {
+      const video = document.getElementById('memoryVideo');
+      video.pause();
+      video.currentTime = 0;
+      document.getElementById('videoContainer').style.display = 'none';
+    }
+  </script>
+</body>
+</html>
